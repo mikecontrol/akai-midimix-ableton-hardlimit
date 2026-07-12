@@ -16,10 +16,55 @@ MAX_VOLUME_CC = 83
 
 
 class LimitedSliderElement(SliderElement):
-    def receive_value(self, value):
-        limited = min(value, MAX_VOLUME_CC)
-        print('MIDI_Mix LIMITER received:', value, '->', limited)
-        super().receive_value(limited)
+    def __init__(self, *a, **k):
+        super().__init__(*a, **k)
+        self._target_parameter = None
+        self._parameter_listener = None
+        self._value_listener_installed = False
+        self._in_feedback = False
+
+    def connect_to(self, parameter):
+        self.release_parameter()
+        self._target_parameter = parameter
+        if not self._value_listener_installed:
+            self.add_value_listener(self._on_value)
+            self._value_listener_installed = True
+        if parameter is not None:
+            self._parameter_listener = lambda: self._on_parameter_value()
+            parameter.add_value_listener(self._parameter_listener)
+
+    def release_parameter(self):
+        if self._target_parameter is not None and self._parameter_listener is not None:
+            try:
+                self._target_parameter.remove_value_listener(self._parameter_listener)
+            except RuntimeError:
+                pass
+        self._target_parameter = None
+        self._parameter_listener = None
+
+    def _on_value(self, value):
+        if self._target_parameter is not None and not self._in_feedback:
+            limited = min(int(value), MAX_VOLUME_CC)
+            normalized = limited / 127.0
+            param = self._target_parameter
+            new_value = param.min + normalized * (param.max - param.min)
+            try:
+                param.begin_gesture()
+                param.value = new_value
+                param.end_gesture()
+            except AttributeError:
+                param.value = new_value
+
+    def _on_parameter_value(self):
+        if self._target_parameter is not None:
+            param = self._target_parameter
+            normalized = (param.value - param.min) / (param.max - param.min)
+            midi_value = int(round(normalized * 127.0))
+            self._in_feedback = True
+            try:
+                self.send_value(midi_value)
+            finally:
+                self._in_feedback = False
 
 
 @depends(skin=None)
