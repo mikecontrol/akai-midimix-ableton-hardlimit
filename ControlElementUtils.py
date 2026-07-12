@@ -72,8 +72,9 @@ def make_button(identifier, name, skin=None):
     return ButtonElement(True, MIDI_NOTE_TYPE, 0, identifier, name=name, skin=skin)
 
 
-def make_slider(identifier, name):
-    return LimitedSliderElement(MIDI_CC_TYPE, 0, identifier, name=name)
+def make_slider(identifier, name, limited=True):
+    cls = LimitedSliderElement if limited else SliderElement
+    return cls(MIDI_CC_TYPE, 0, identifier, name=name)
 
 
 def make_encoder(identifier, name):
