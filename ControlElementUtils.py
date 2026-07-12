@@ -16,14 +16,14 @@ MAX_VOLUME_CC = 83
 
 
 class ScaledSliderElement(SliderElement):
-    def receive_value(self, value):
+    def _do_receive_value(self, value):
         scaled = int(round(value * MAX_VOLUME_CC / 127.0))
-        super().receive_value(scaled)
+        super()._do_receive_value(scaled)
 
 
 class HardCappedSliderElement(SliderElement):
-    def receive_value(self, value):
-        super().receive_value(min(value, MAX_VOLUME_CC))
+    def _do_receive_value(self, value):
+        super()._do_receive_value(min(value, MAX_VOLUME_CC))
 
 
 @depends(skin=None)
