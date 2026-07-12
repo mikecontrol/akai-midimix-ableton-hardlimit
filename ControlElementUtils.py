@@ -15,17 +15,20 @@ from _Framework.SliderElement import SliderElement
 MAX_VOLUME_CC = 83
 
 
+class LimitedSliderElement(SliderElement):
+    def receive_value(self, value):
+        limited = min(value, MAX_VOLUME_CC)
+        print('MIDI_Mix LIMITER received:', value, '->', limited)
+        super().receive_value(limited)
+
+
 @depends(skin=None)
 def make_button(identifier, name, skin=None):
     return ButtonElement(True, MIDI_NOTE_TYPE, 0, identifier, name=name, skin=skin)
 
 
 def make_slider(identifier, name):
-    return SliderElement(MIDI_CC_TYPE, 0, identifier, name=name, max_value=MAX_VOLUME_CC)
-
-
-def make_hard_capped_slider(identifier, name):
-    return SliderElement(MIDI_CC_TYPE, 0, identifier, name=name, max_value=MAX_VOLUME_CC)
+    return LimitedSliderElement(MIDI_CC_TYPE, 0, identifier, name=name)
 
 
 def make_encoder(identifier, name):
