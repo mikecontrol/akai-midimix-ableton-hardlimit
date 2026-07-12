@@ -41,7 +41,7 @@ class MIDI_Mix(APC, OptimizedControlSurface):
         self._solo_mode_button = make_button(27, 'Solo_Mode_Button')
         self._master_slider = make_slider(62, 'Master_Slider')
     def _create_mixer(self):
-        self._mixer = MixerComponent(num_tracks=NUM_TRACKS, is_enabled=False, invert_mute_feedback=True, layer=Layer(volume_controls=self._sliders, pan_controls=self._pan_encoders, send_controls=self._send_encoders, bank_down_button=self._bank_left_button, bank_up_button=self._bank_right_button, arm_buttons=self._rec_arm_buttons, solo_buttons=self._solo_buttons, mute_buttons=self._mute_buttons))
+        self._mixer = MixerComponent(num_tracks=NUM_TRACKS, is_enabled=False, invert_mute_feedback=True, layer=Layer(volume_controls=self._sliders, pan_controls=self._pan_encoders, send_controls=self._send_encoders, mute_buttons=self._mute_buttons, solo_buttons=self._solo_buttons, arm_buttons=self._rec_arm_buttons))
         self._mixer.master_strip().layer = Layer(volume_control=self._master_slider)
     def _enable_components(self):
         with self.component_guard():
