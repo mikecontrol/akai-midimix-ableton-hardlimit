@@ -15,28 +15,17 @@ from _Framework.SliderElement import SliderElement
 MAX_VOLUME_CC = 83
 
 
-class ScaledSliderElement(SliderElement):
-    def _do_receive_value(self, value):
-        scaled = int(round(value * MAX_VOLUME_CC / 127.0))
-        super()._do_receive_value(scaled)
-
-
-class HardCappedSliderElement(SliderElement):
-    def _do_receive_value(self, value):
-        super()._do_receive_value(min(value, MAX_VOLUME_CC))
-
-
 @depends(skin=None)
 def make_button(identifier, name, skin=None):
     return ButtonElement(True, MIDI_NOTE_TYPE, 0, identifier, name=name, skin=skin)
 
 
 def make_slider(identifier, name):
-    return ScaledSliderElement(MIDI_CC_TYPE, 0, identifier, name=name)
+    return SliderElement(MIDI_CC_TYPE, 0, identifier, name=name, max_value=MAX_VOLUME_CC)
 
 
 def make_hard_capped_slider(identifier, name):
-    return HardCappedSliderElement(MIDI_CC_TYPE, 0, identifier, name=name)
+    return SliderElement(MIDI_CC_TYPE, 0, identifier, name=name, max_value=MAX_VOLUME_CC)
 
 
 def make_encoder(identifier, name):
