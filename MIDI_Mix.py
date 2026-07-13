@@ -12,7 +12,7 @@ from _Framework.Layer import Layer
 from _Framework.Skin import Skin
 from _Framework.Util import const
 from _APC.APC import APC
-from .ControlElementUtils import make_button, make_button_row, make_encoder, make_slider
+from .ControlElementUtils import make_button, make_button_row, make_encoder, make_slider, MAX_MASTER_VOLUME_CC
 from .MixerComponent import MixerComponent
 NUM_TRACKS = 8
 SEND_IDS = ((16, 20, 24, 28, 46, 50, 54, 58), (17, 21, 25, 29, 47, 51, 55, 59))
@@ -39,7 +39,7 @@ class MIDI_Mix(APC, OptimizedControlSurface):
         self._bank_left_button = make_button(25, 'Bank_Left_Button')
         self._bank_right_button = make_button(26, 'Bank_Right_Button')
         self._solo_mode_button = make_button(27, 'Solo_Mode_Button')
-        self._master_slider = make_slider(62, 'Master_Slider', limited=False)
+        self._master_slider = make_slider(62, 'Master_Slider', limited=True, max_volume_cc=MAX_MASTER_VOLUME_CC)
     def _create_mixer(self):
         self._mixer = MixerComponent(num_tracks=NUM_TRACKS, is_enabled=False, invert_mute_feedback=True, layer=Layer(volume_controls=self._sliders, pan_controls=self._pan_encoders, send_controls=self._send_encoders, mute_buttons=self._mute_buttons, solo_buttons=self._solo_buttons, arm_buttons=self._rec_arm_buttons))
         self._mixer.master_strip().layer = Layer(volume_control=self._master_slider)
