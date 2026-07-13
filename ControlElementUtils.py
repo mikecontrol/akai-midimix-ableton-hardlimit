@@ -30,14 +30,13 @@ MAX_CHANNEL_VOLUME_CC = 83
 # Reference values (assuming +6 dB = CC 127):
 #   127 ->  +6.0 dB  (no limit)
 #   100 ->  +0.1 dB
+#   99  ->   0.0 dB  (safe default)
 #   95  ->  -0.7 dB
 #   90  ->  -1.6 dB
 #   83  ->  -3.0 dB
 #   75  ->  -4.7 dB
-#   64  ->  -6.7 dB (roughly 0 dB in track-volume terms)
-# Set to a value such that the master fader reaches 0 dB at the top:
-#   normalized = 1.0 / 10^(6/20) ~= 0.501, times 127 ~= 64
-MAX_MASTER_VOLUME_CC = 64
+#   64  ->  -6.7 dB
+MAX_MASTER_VOLUME_CC = 99
 
 
 class LimitedSliderElement(SliderElement):
