@@ -41,8 +41,8 @@ MAX_MASTER_VOLUME_CC = 64
 
 
 class LimitedSliderElement(SliderElement):
-    def __init__(self, max_volume_cc=MAX_CHANNEL_VOLUME_CC, *a, **k):
-        super().__init__(*a, **k)
+    def __init__(self, *args, max_volume_cc=MAX_CHANNEL_VOLUME_CC, **kwargs):
+        super(LimitedSliderElement, self).__init__(*args, **kwargs)
         self._max_volume_cc = max_volume_cc
         self._target_parameter = None
         self._parameter_listener = None
@@ -100,7 +100,7 @@ def make_button(identifier, name, skin=None):
 
 def make_slider(identifier, name, limited=True, max_volume_cc=MAX_CHANNEL_VOLUME_CC):
     if limited:
-        return LimitedSliderElement(max_volume_cc=max_volume_cc, midi_message_type=MIDI_CC_TYPE, channel=0, identifier=identifier, name=name)
+        return LimitedSliderElement(MIDI_CC_TYPE, 0, identifier, name=name, max_volume_cc=max_volume_cc)
     return SliderElement(MIDI_CC_TYPE, 0, identifier, name=name)
 
 
